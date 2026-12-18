@@ -26,7 +26,7 @@ export default function HomePage() {
               </div>
             </div>
             <div className="lg:col-span-7 text-center lg:text-left">
-              <p className="font-mono text-sm text-primary-500 tracking-wider uppercase mb-4"><span className="text-warm-400">{'>'}</span> tölvuviðgerðir á austurlandi</p>
+              <p className="font-mono text-sm text-primary-500 tracking-wider uppercase mb-4"><span className="text-warm-400">{'>'}</span> tölvuviðgerðir og stafræn yfirfærsla</p>
               <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-warm-50 leading-tight tracking-tight">{t.home.hero.titleMain}<span className="font-mono text-primary-500">.is</span></h1>
               <p className="mt-5 text-lg sm:text-xl text-warm-300 max-w-xl lg:max-w-none leading-relaxed">{t.home.hero.subtitle}</p>
               <p className="mt-3 text-base text-warm-400 max-w-lg lg:max-w-none">{t.home.hero.trustLine}</p>
@@ -43,6 +43,33 @@ export default function HomePage() {
                 <a href="mailto:dadi@tolvuhvislarinn.is" className="inline-flex items-center gap-1.5 text-sm text-warm-400 hover:text-primary-400 transition-colors font-mono"><span className="text-primary-500">$</span> netfang</a>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Digitising, front and center (18.12.2026, Daði's call) ── */}
+      <section className="py-12 sm:py-16 bg-warm-950 border-b border-warm-800/50" aria-labelledby="yfirfaersla-heading">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
+          <div className="max-w-3xl">
+            <p className="font-mono text-sm text-primary-500 tracking-wider uppercase mb-3">{`// minningar á stafrænt form`}</p>
+            <h2 id="yfirfaersla-heading" className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-warm-50 leading-tight">Spólur, skyggnur og filmur<br /><span className="text-primary-400">sem liggja ofan í skúffu</span></h2>
+            <p className="mt-5 text-lg text-warm-300 leading-relaxed">Ég færi gömlu upptökurnar og myndirnar yfir á stafrænt form og þetta er sú vinna sem ég hef mest gaman af. Hver spóla og hver skyggna fer í gegnum mínar hendur. Þú færð allt á USB-lykli og í skýinu. Ég tek við sendingum í pósti af öllu landinu.</p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+            {[
+              { tag: 'VHS', title: 'VHS og VHS-C', desc: 'Heimamyndböndin af fermingum, jólum og ferðalögum. Skipt í kafla eftir efni.', href: '/services/vhs-minidv' },
+              { tag: 'DV', title: 'MiniDV', desc: 'Upptökur af stafrænu myndbandsvélunum, fluttar beint af spólunni án gæðataps.', href: '/services/vhs-minidv' },
+              { tag: 'K14', title: 'Skyggnur', desc: 'Kodachrome, Ektachrome og aðrar litskyggnur. Skannaðar í hárri upplausn og litirnir lagfærðir. 200 kr. á skyggnu.', href: '/contact' },
+              { tag: 'NEG', title: 'Negatífur', desc: 'Filmurnar sem fylgdu myndunum úr framköllun. Oft eru þær í betra ástandi en sjálfar myndirnar.', href: '/contact' },
+            ].map((c) => (
+              <Link key={c.title} href={c.href} className="group rounded-2xl border border-warm-700/40 bg-warm-900/60 p-6 hover:border-primary-500/50 transition-all duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0">
+                <span className="inline-flex items-center justify-center w-12 h-10 rounded-lg bg-primary-500/10 font-mono text-sm font-semibold text-primary-400" aria-hidden="true">{c.tag}</span>
+                <h3 className="font-display text-xl font-bold text-warm-50 mt-4">{c.title}</h3>
+                <p className="text-warm-300 text-base mt-2 leading-relaxed">{c.desc}</p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-mono text-primary-400 group-hover:text-primary-300">{c.href === '/contact' ? 'Fá verð' : 'Nánar'}<span className="inline-block group-hover:translate-x-0.5 transition-transform">→</span></span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
