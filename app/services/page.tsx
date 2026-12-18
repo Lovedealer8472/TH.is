@@ -16,7 +16,7 @@ const CARD_SLUGS: Record<string, string | undefined> = {
 const CARD_KEYS = ['video', 'repairs', 'custom', 'consulting', 'installations', 'battery'] as const;
 
 export default function ServicesPage() {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
 
   return (
     <div className="py-16 sm:py-24">
@@ -29,6 +29,26 @@ export default function ServicesPage() {
             {t.services.subtitle}
           </p>
         </div>
+
+        {/* 18.12.2026: remote help first, so a customer on the phone finds it at once */}
+        <Link
+          href="/hjalp"
+          className="mb-12 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-xl border border-primary-500/40 bg-primary-500/10 px-6 py-5 hover:border-primary-400 transition-colors"
+        >
+          <span className="text-center sm:text-left">
+            <span className="block text-xl font-semibold text-warm-50">
+              {language === 'en' ? 'Remote help' : 'Fjarhjálp'}
+            </span>
+            <span className="block text-warm-200">
+              {language === 'en'
+                ? 'On the phone with me? Click here, download the program and read me two numbers.'
+                : 'Ertu í símanum við mig? Smelltu hér, sæktu forritið og lestu fyrir mig tvær tölur.'}
+            </span>
+          </span>
+          <span className="shrink-0 rounded-lg bg-primary-600 px-5 py-3 font-semibold text-white">
+            {language === 'en' ? 'Open remote help →' : 'Opna fjarhjálp →'}
+          </span>
+        </Link>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-16">
           {CARD_KEYS.map((key) => {
