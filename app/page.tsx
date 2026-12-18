@@ -53,7 +53,7 @@ export default function HomePage() {
           <div className="max-w-3xl">
             <p className="font-mono text-sm text-primary-500 tracking-wider uppercase mb-3">{`// minningar á stafrænt form`}</p>
             <h2 id="yfirfaersla-heading" className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-warm-50 leading-tight">Spólur, skyggnur og filmur<br /><span className="text-primary-400">sem liggja ofan í skúffu</span></h2>
-            <p className="mt-5 text-lg text-warm-300 leading-relaxed">Ég færi gömlu upptökurnar og myndirnar yfir á stafrænt form og þetta er sú vinna sem ég hef mest gaman af. Hver spóla og hver skyggna fer í gegnum mínar hendur. Þú færð allt á USB-lykli og í skýinu. Ég tek við sendingum í pósti af öllu landinu.</p>
+            <p className="mt-5 text-lg text-warm-300 leading-relaxed">Ég færi gömlu upptökurnar og myndirnar yfir á stafrænt form. Hver spóla og hver skyggna fer í gegnum mínar hendur. Þú færð allt á USB-lykli og í skýinu. Ég tek við sendingum í pósti af öllu landinu.</p>
           </div>
 
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">

@@ -179,6 +179,22 @@
             "price": "49,900 ISK"
           },
           {
+            "name": "Travel to Eskifjörður (round trip)",
+            "price": "5,900 ISK"
+          },
+          {
+            "name": "Travel to Reyðarfjörður (round trip)",
+            "price": "9,900 ISK"
+          },
+          {
+            "name": "Travel to Egilsstaðir (round trip)",
+            "price": "17,900 ISK"
+          },
+          {
+            "name": "Travel further",
+            "price": "120 ISK / km"
+          },
+          {
             "name": "Service call (minor work)",
             "price": "3,500 ISK"
           }
