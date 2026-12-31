@@ -2,6 +2,8 @@
 
 import Link from 'next/link';
 import { useI18n } from '@/lib/i18n';
+import { OFFERS } from '@/lib/offers';
+import { useOffer } from '@/lib/useOffer';
 
 type Row = { name: string; price: string };
 type Section = { title: string; services: Row[] };
@@ -22,6 +24,8 @@ const ORDER = ['video', 'general', 'priority', 'hourly', 'desktop', 'laptop', 'c
 
 export default function PricingPage() {
   const { t, language } = useI18n();
+  const offer = useOffer();
+  const promo = offer === 'none' ? null : OFFERS[language === 'en' ? 'en' : 'is'][offer];
   const dp = t.pricing.detailedPricing as unknown as Record<string, Section> & typeof t.pricing.detailedPricing;
   const table = (t.pricing as unknown as { table?: { service?: string; price?: string } }).table;
   const head = {
@@ -52,21 +56,21 @@ export default function PricingPage() {
             <section key={key} id={key} className="scroll-mt-24 bg-warm-800/30 backdrop-blur-sm rounded-xl border border-warm-700/50 p-6 sm:p-8">
               <h2 className="text-2xl font-bold text-warm-50 mb-2">{dp[key].title}</h2>
 
-              {key === 'video' && (
-                /* Time-limited Christmas offer (ends 31.12.2026): remove this block and the promo keys afterwards */
+              {key === 'video' && promo && (
+                /* The offer of the season (lib/offers.ts) */
                 <div className="my-6 rounded-lg border border-primary-500/40 bg-primary-500/10 p-6">
                   <span className="inline-block rounded-full bg-primary-500/20 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary-300">
-                    {t.pricing.detailedPricing.video.promo.badge}
+                    {promo.badge}
                   </span>
-                  <p className="mt-3 text-xl font-bold text-warm-50">{t.pricing.detailedPricing.video.promo.title}</p>
+                  <p className="mt-3 text-xl font-bold text-warm-50">{promo.title}</p>
                   <ul className="mt-3 space-y-1 text-sm text-warm-200">
-                    {t.pricing.detailedPricing.video.promo.lines.map((line, idx) => (
+                    {promo.lines.map((line, idx) => (
                       <li key={idx}>{line}</li>
                     ))}
                   </ul>
                   <Link href="/contact?efni=vhs"
                     className="mt-4 inline-flex items-center px-6 py-2.5 bg-primary-600 text-white text-sm font-semibold rounded-xl hover:bg-primary-500 transition-all duration-200 shadow-lg shadow-primary-600/20">
-                    {t.pricing.detailedPricing.video.promo.cta}
+                    {promo.cta}
                   </Link>
                 </div>
               )}

@@ -1,3 +1,4 @@
+import { getActiveOffer, type OfferId } from './offers';
 export interface ServiceFaq {
   question: string;
   answer: string;
@@ -317,26 +318,14 @@ export const SERVICE_PAGES: ServicePage[] = [
       caption: 'Tækin sem spólurnar þínar eru spilaðar í. Eitt þeirra spilar líka japanskar NTSC spólur.',
     },
     metaTitle: 'VHS, VHS-C og MiniDV yfir á stafrænt form | Tölvuhvíslarinn',
-    // Time-limited Christmas offer (ends 31.12.2026): remove the offer sentences from metaDescription and intro afterwards
     metaDescription:
-      'Gömlu VHS, VHS-C og MiniDV spólurnar á USB-lykil. Jólatilboð til 31.12.2026, ekkert upphafsgjald og 20% afsláttur. Pantanir sem berast fyrir 4. desember eru tilbúnar fyrir jól. Tek við spólum í pósti af öllu landinu.',
+      'Gömlu VHS, VHS-C og MiniDV spólurnar á USB-lykil. Tek við spólum í pósti af öllu landinu.',
     h1: 'VHS, VHS-C og MiniDV yfir á stafrænt form',
     intro:
-      'Gamlar VHS, VHS-C og MiniDV spólur geyma minningar sem verða ekki teknar upp aftur og segulböndin skemmast smám saman. Ég færi upptökurnar yfir á stafrænt form svo þú getir geymt þær á USB-lykli, hörðum diski eða í skýi. Þú getur sent spólurnar í pósti hvaðan sem er af landinu. Til 31. desember 2026 er jólatilboð. Þá er ekkert upphafsgjald og 20% afsláttur af allri yfirfærslu. Pantanir sem berast fyrir 4. desember eru tilbúnar fyrir jól.',
+      'Gamlar VHS, VHS-C og MiniDV spólur geyma minningar sem verða ekki teknar upp aftur og segulböndin skemmast smám saman. Ég færi upptökurnar yfir á stafrænt form svo þú getir geymt þær á USB-lykli, hörðum diski eða í skýi. Þú getur sent spólurnar í pósti hvaðan sem er af landinu.',
     serviceAreas: ['Neskaupstaður', 'Fjarðabyggð', 'Austurland', 'Allt landið í pósti'],
     overviewCardTitle: 'VHS, VHS-C og MiniDV',
     sections: [
-      // Time-limited Christmas offer (ends 31.12.2026): remove this section afterwards
-      {
-        heading: 'Jólatilboð og gjafabréf',
-        paragraphs: [
-          'Til 31. desember 2026 fellur 2.900 kr. upphafsgjaldið niður og öll yfirfærsla er á 20% afslætti. USB-lykillinn fylgir eins og venjulega. Magnafslátturinn gildir áfram og þú færð alltaf þann afslátt sem er hærri.',
-          // Worked example, list prices from pricing.detailedPricing.video: 3 × 4.900 = 14.700; + 2.900 = 17.600; 20% of 14.700 = 2.940; 14.700 − 2.940 = 11.760; 17.600 − 11.760 = 5.840
-          'Tökum dæmi. Þú sendir þrjár spólur sem eru allt að 120 mínútur hver. Venjulega kostar það 3 × 4.900 kr. = 14.700 kr. og 2.900 kr. í upphafsgjald, samtals 17.600 kr. Á jólatilboðinu fellur upphafsgjaldið niður og 20% afsláttur af 14.700 kr. er 2.940 kr. Þú greiðir því 11.760 kr. og sparar 5.840 kr. Ef spólurnar koma í pósti bætist sendingarkostnaðurinn til baka við.',
-          'Pantanir sem berast fyrir 4. desember eru tilbúnar fyrir jól. Það á líka við um spólur sem koma í pósti hvaðan sem er af landinu. Upptakan fer fram í rauntíma og því skiptir máli að senda spólurnar tímanlega.',
-          'Gamlar fjölskylduupptökur á USB-lykli eru falleg jólagjöf. Oft eru spólurnar samt hjá ömmu og afa en ekki hjá þeim sem gefur gjöfina. Þá hentar gjafabréf vel. Þú velur upphæðina og ég sendi þér gjafabréf sem þú getur prentað út eða sent áfram. Gjafabréf sem er keypt fyrir áramót gildir á tilboðsverði allt árið 2027.',
-        ],
-      },
       {
         heading: 'Hvað er gert?',
         paragraphs: [
@@ -373,9 +362,8 @@ export const SERVICE_PAGES: ServicePage[] = [
         ],
       },
     ],
-    // Time-limited Christmas offer (ends 31.12.2026): remove the two offer sentences afterwards
     pricing:
-      'Verðið fer eftir lengd hverrar spólu. Spóla sem er allt að 60 mínútur kostar 3.900 kr., allt að 120 mínútur 4.900 kr., allt að 180 mínútur 5.900 kr. og allt að 240 mínútur 6.900 kr. Upphafsgjald er venjulega 2.900 kr. á pöntun, óháð fjölda spóla, og innifelur USB-lykil allt að 64 GB og niðurhalstengil í 30 daga. Til 31. desember 2026 fellur upphafsgjaldið niður og 20% afsláttur er af allri yfirfærslu. USB-lykill og niðurhalstengill fylgja samt áfram. Magnafsláttur er 7–20% frá og með fjórum spólum og þú færð alltaf þann afslátt sem er hærri. Fyrir 20 spólur eða fleiri geri ég tilboð. Ef spóla reynist tóm eða ólæsileg rukka ég ekkert fyrir hana.',
+      'Verðið fer eftir lengd hverrar spólu. Spóla sem er allt að 60 mínútur kostar 3.900 kr., allt að 120 mínútur 4.900 kr., allt að 180 mínútur 5.900 kr. og allt að 240 mínútur 6.900 kr. Upphafsgjald er venjulega 2.900 kr. á pöntun, óháð fjölda spóla, og innifelur USB-lykil allt að 64 GB og niðurhalstengil í 30 daga. Magnafsláttur er 7–20% frá og með fjórum spólum og þú færð alltaf þann afslátt sem er hærri. Fyrir 20 spólur eða fleiri geri ég tilboð. Ef spóla reynist tóm eða ólæsileg rukka ég ekkert fyrir hana.',
     timeline:
       'Yfirfærslan fer fram í rauntíma. Þriggja tíma spóla tekur þrjá tíma í upptöku og því ræður magnið afgreiðslutímanum. Fáeinar spólur eru yfirleitt tilbúnar á 3–7 virkum dögum. Stærri söfn taka lengri tíma og tíu spólur eða fleiri geta tekið tvær til þrjár vikur. Ég gef alltaf upp áætlaða dagsetningu áður en vinna hefst.',
     audience: 'Einstaklingar og fjölskyldur sem eiga VHS, VHS-C eða MiniDV upptökur og vilja bjarga minningunum.',
@@ -524,8 +512,35 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
 ];
 
+type Section = ServicePage['sections'][number];
+
+// The tape page carries the offer of the season on top of its fixed text (dates in lib/offers.ts).
+const TAPE_OFFERS: Record<Exclude<OfferId, 'none'>, { meta: string; intro: string; section: Section }> = {
+  christmas: {
+    meta: 'Jólatilboð til 31.12.2026, ekkert upphafsgjald og 20% afsláttur.',
+    intro: 'Til 31. desember 2026 er jólatilboð. Þá er ekkert upphafsgjald og 20% afsláttur af allri yfirfærslu.',
+    section: {
+      heading: 'Jólatilboð og gjafabréf',
+      paragraphs: [
+        'Til 31. desember 2026 fellur 2.900 kr. upphafsgjaldið niður og öll yfirfærsla er á 20% afslætti. USB-lykillinn fylgir eins og venjulega. Magnafslátturinn gildir áfram og þú færð alltaf þann afslátt sem er hærri.',
+        'Gjafabréf fást í hvaða upphæð sem er. Gjafabréf sem er keypt fyrir áramót gildir á tilboðsverði allt árið 2027.',
+      ],
+    },
+  },
+};
+
 export function getServicePage(slug: string): ServicePage | undefined {
-  return SERVICE_PAGES.find((page) => page.slug === slug);
+  const page = SERVICE_PAGES.find((p) => p.slug === slug);
+  const offer = getActiveOffer();
+  if (!page || slug !== 'vhs-minidv' || offer === 'none') return page;
+  const o = TAPE_OFFERS[offer];
+  return {
+    ...page,
+    metaDescription: `${page.metaDescription} ${o.meta}`,
+    intro: `${page.intro} ${o.intro}`,
+    sections: [o.section, ...page.sections],
+    pricing: `${page.pricing} ${o.intro}`,
+  };
 }
 
 export function getAllServiceSlugs(): string[] {

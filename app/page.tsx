@@ -2,12 +2,34 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import is from '@/lib/translations/is.json';
+import { getActiveOffer } from '@/lib/offers';
 
 export const metadata: Metadata = { alternates: { canonical: 'https://www.tolvuhvislarinn.is' } };
 
 const t = is;
 
+// The tape offer changes with the date (lib/offers.ts)
+export const revalidate = 3600;
+
+const TAPES = {
+  christmas: {
+    label: '// jólatilboð',
+    lead: 'Gömlu VHS og MiniDV upptökurnar á USB. Ekkert upphafsgjald og 20% afsláttur af yfirfærslu til 31. desember. Yfirfærsla kostar frá 3.900 kr. á spólu fyrir afslátt. USB-lykillinn fylgir eins og venjulega.',
+    more: 'Ég tek við spólum í pósti hvaðanæva af landinu. Gjafabréf fást í hvaða upphæð sem er og gilda allt árið 2027.',
+    link: 'Nánar um tilboðið',
+    order: 'Panta eða kaupa gjafabréf',
+  },
+  none: {
+    label: '// gömlu spólurnar',
+    lead: 'Áttu VHS eða MiniDV spólur í geymslunni? Ég færi þær yfir á USB-lykil. Yfirfærsla kostar frá 3.900 kr. á spólu.',
+    more: 'Ég tek við spólum í pósti hvaðanæva af landinu. Gjafabréf fást í hvaða upphæð sem er.',
+    link: 'Nánar um yfirfærsluna',
+    order: 'Panta yfirfærslu',
+  },
+};
+
 export default function HomePage() {
+  const tapes = TAPES[getActiveOffer()];
   return (
     <div className="flex flex-col">
       {/* ── Hero ── */}
@@ -32,8 +54,7 @@ export default function HomePage() {
               <p className="mt-3 text-base text-warm-400 max-w-lg lg:max-w-none">{t.home.hero.trustLine}</p>
               <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
                 <Link href="/contact" className="group inline-flex items-center gap-2 px-8 py-3.5 bg-primary-600 text-white font-semibold rounded-xl hover:bg-primary-500 transition-all duration-200 shadow-lg shadow-primary-600/20 hover:shadow-primary-500/30 hover:-translate-y-0.5">{t.home.cta.primary}<span className="font-mono text-primary-200 group-hover:translate-x-0.5 transition-transform">→</span></Link>
-                {/* Christmas VHS button: swap back to {t.home.cta.secondary} -> /services after 31.12.2026 */}
-                <Link href="/services/vhs-minidv" className="inline-flex items-center gap-2 px-8 py-3.5 bg-warm-800/80 text-warm-100 font-medium rounded-xl border border-primary-500/40 hover:border-primary-500/70 hover:text-primary-300 transition-all duration-200">VHS á USB fyrir jól<span className="font-mono text-primary-400">→</span></Link>
+                <Link href="/services/vhs-minidv" className="inline-flex items-center gap-2 px-8 py-3.5 bg-warm-800/80 text-warm-100 font-medium rounded-xl border border-primary-500/40 hover:border-primary-500/70 hover:text-primary-300 transition-all duration-200">VHS á USB<span className="font-mono text-primary-400">→</span></Link>
               </div>
               <div className="mt-6 flex flex-wrap gap-3 justify-center lg:justify-start">
                 <a href="tel:+3548486755" className="inline-flex items-center gap-1.5 text-sm text-warm-400 hover:text-primary-400 transition-colors font-mono"><span className="text-primary-500">$</span> hringja</a>
@@ -74,7 +95,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── Christmas video offer (ends 31.12.2026): remove this section afterwards ── */}
+      {/* ── Tapes, with the offer of the season ── */}
       <section className="pt-10 sm:pt-14 bg-warm-950">
         <div className="max-w-5xl mx-auto px-4 sm:px-8 lg:px-12">
           <div className="grant-card-enter group relative rounded-2xl bg-gradient-to-br from-[oklch(60%_0.17_156_/_0.55)] via-[oklch(65%_0.13_195_/_0.3)] to-[oklch(42%_0.12_158_/_0.35)] p-px transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
@@ -83,19 +104,19 @@ export default function HomePage() {
                 VHS
               </div>
               <div>
-                <p className="font-mono text-xs text-primary-500 tracking-wider uppercase mb-3">{`// jólatilboð`}</p>
+                <p className="font-mono text-xs text-primary-500 tracking-wider uppercase mb-3">{tapes.label}</p>
                 <p className="text-warm-100 text-base sm:text-lg leading-relaxed">
-                  Gömlu VHS og MiniDV upptökurnar á USB fyrir jól. Ekkert upphafsgjald og 20% afsláttur af yfirfærslu til 31. desember. Yfirfærsla kostar frá 3.900 kr. á spólu fyrir afslátt. USB-lykillinn fylgir eins og venjulega.
+                  {tapes.lead}
                 </p>
                 <p className="text-warm-300 text-sm sm:text-base mt-2 leading-relaxed">
-                  Ég tek við spólum í pósti hvaðanæva af landinu og pantanir sem berast fyrir 4. desember eru tilbúnar fyrir jól. Gjafabréf fást í hvaða upphæð sem er og gilda allt árið 2027.
+                  {tapes.more}
                 </p>
                 <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
                   <Link href="/services/vhs-minidv" className="group/link inline-flex items-center gap-1.5 text-sm font-mono text-primary-400 hover:text-primary-300 transition-colors">
-                    Nánar um tilboðið<span className="inline-block group-hover/link:translate-x-0.5 transition-transform">→</span>
+                    {tapes.link}<span className="inline-block group-hover/link:translate-x-0.5 transition-transform">→</span>
                   </Link>
                   <Link href="/contact?efni=vhs" className="group/link inline-flex items-center gap-1.5 text-sm font-mono text-primary-400 hover:text-primary-300 transition-colors">
-                    Panta eða kaupa gjafabréf<span className="inline-block group-hover/link:translate-x-0.5 transition-transform">→</span>
+                    {tapes.order}<span className="inline-block group-hover/link:translate-x-0.5 transition-transform">→</span>
                   </Link>
                 </div>
               </div>

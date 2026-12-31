@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import { useI18n } from '@/lib/i18n';
+import { useOffer } from '@/lib/useOffer';
 
 export default function ContactForm() {
   const { t } = useI18n();
+  const offer = useOffer();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -85,8 +87,8 @@ export default function ContactForm() {
       <form onSubmit={handleSubmit} className="space-y-6">
         {vhs && (
           <div className="rounded-lg border border-primary-500/40 bg-primary-500/10 p-4 text-sm text-warm-100 leading-relaxed">
-            <p className="font-semibold text-primary-300 mb-1">VHS yfirfærsla, jólatilboð til 31. desember</p>
-            <p>Segðu mér hvað margar spólur þetta eru og hvort þú komir með þær eða sendir í pósti. Ég svara með verði og heimilisfangi fyrir póstsendingu. Pantanir sem berast fyrir 4. desember eru tilbúnar fyrir jól.</p>
+            <p className="font-semibold text-primary-300 mb-1">{offer === 'christmas' ? 'VHS yfirfærsla, jólatilboð til 31. desember' : 'VHS yfirfærsla'}</p>
+            <p>Segðu mér hvað margar spólur þetta eru og hvort þú komir með þær eða sendir í pósti. Ég svara með verði og heimilisfangi fyrir póstsendingu.</p>
           </div>
         )}
         <div>

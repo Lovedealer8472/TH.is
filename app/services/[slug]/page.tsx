@@ -7,6 +7,9 @@ import {
   getServicePagePath,
 } from '@/lib/service-pages';
 
+// The tape page's offer changes with the date (lib/offers.ts)
+export const revalidate = 3600;
+
 const siteUrl = 'https://www.tolvuhvislarinn.is';
 
 type Props = {
